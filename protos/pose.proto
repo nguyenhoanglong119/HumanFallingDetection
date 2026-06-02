@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package poseapi;
+
+// Client gửi ảnh lên
+message ImageRequest {
+    string cam_id = 1;
+    bytes image_data = 2; // Ảnh đã nén JPEG
+}
+
+// Cấu trúc 1 điểm khớp
+message Keypoint {
+    float x = 1;
+    float y = 2;
+    float conf = 3;
+}
+
+// Cấu trúc 1 người
+message TrackedPose {
+    int32 track_id = 1;
+    repeated Keypoint keypoints = 2; // Mảng 17 điểm COCO
+    float bbox_x1 = 3;
+    float bbox_y1 = 4;
+    float bbox_x2 = 5;
+    float bbox_y2 = 6;
+    float conf = 7;
+}
+
+// Server trả kết quả về
+message PoseResponse {
+    string cam_id = 1;
+    repeated TrackedPose poses = 2;
+}
+
+service PoseService {
+    // Nhận stream ảnh liên tục, trả về stream kết quả liên tục
+    rpc StreamPredict(stream ImageRequest) returns (stream PoseResponse);
+}

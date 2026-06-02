@@ -1,0 +1,22 @@
+{
+  "cameras": [
+    {
+      "cam_id": "cam_01",
+      "source": "rtsp://asilla:Asilla2024@192.168.2.172:554/1",
+      "grpc_target": "127.0.0.1:50051",
+      "target_send_fps": 12,
+      "jpeg_quality": 80,
+      "startup_delay": 1.0,
+      "reconnect_delay": 3.0
+    },
+    {
+      "cam_id": "cam_02",
+      "source": "rtsp://asilla:Asilla2024@192.168.2.174:554/1",
+      "grpc_target": "127.0.0.1:50051",
+      "target_send_fps": 12,
+      "jpeg_quality": 80,
+      "startup_delay": 1.0,
+      "reconnect_delay": 3.0
+    }
+  ]
+}

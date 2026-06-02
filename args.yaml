@@ -1,0 +1,64 @@
+# args.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+# Config tập trung cho ST-GCN Fall Detection Training
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Model ────────────────────────────────────────────────────────────────────
+model:
+  num_classes: 3                # 0=normal, 1=falling, 2=lying
+  in_channels: 3                # x, y, confidence
+  dropout: 0.5
+  graph_args:
+    strategy: spatial
+    max_hop: 1
+  pretrained: null
+  freeze_backbone: False
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+data:
+  dataset_dir: /workspace/STGCN/le2i_dataset_stgcn
+  val_split: 0.2
+  num_frames: 30                # T = 30 frames @ 10fps = 3 giây context
+  num_joints: 18
+
+# ── Train ─────────────────────────────────────────────────────────────────────
+train:
+  epochs: 100
+  batch_size: 16
+  optimizer: AdamW
+  lr: 0.0005
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 5
+  lr_scheduler: cosine
+  lr_step_size: 20
+  lr_gamma: 0.1
+  seed: 42
+  use_amp: True
+
+# ── Save ──────────────────────────────────────────────────────────────────────
+save:
+  save_dir: checkpoints
+  exp_name: le2i_v1_2_part2_0.0005       # v2 — 10fps, T=30
+  val_every: 5
+  log_interval: 10
+  save_best_every: 1
+
+# ── Augmentation ─────────────────────────────────────────────────────────────
+augment:
+  fliplr: 0.5
+  rotation: 0.3
+  rotation_degree: 15.0
+  scale: 0.3
+  scale_range: [0.8, 1.2]
+  temporal_crop: 0.5
+  temporal_crop_ratio: 0.7
+  add_noise: 0.3
+  noise_std: 0.005
+  joint_dropout: 0.1
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+eval:
+  metrics: [accuracy, f1, precision, recall, confusion_matrix]
+  conf_threshold: 0.5
+  focus_class: 1

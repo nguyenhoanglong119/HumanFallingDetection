@@ -1,0 +1,242 @@
+{
+  "eval_dir": "/workspace/eval",
+  "weights": "/workspace/STGCN/checkpoints/le2i_v1_2_newstgcn/best.pt",
+  "pose_model": "/workspace/STGCN/yolov8n-pose.pt",
+  "device": "cuda",
+  "mode": "sliding",
+  "step": 10,
+  "window_frames": 30,
+  "target_fps": 10,
+  "processed_videos": 60,
+  "failed_videos": 0,
+  "elapsed_sec": 177.37992334365845,
+  "labels": [
+    "normal",
+    "falling",
+    "lying"
+  ],
+  "confusion_matrix": [
+    [
+      19,
+      1,
+      0
+    ],
+    [
+      2,
+      12,
+      6
+    ],
+    [
+      0,
+      0,
+      20
+    ]
+  ],
+  "metrics": {
+    "normal": {
+      "precision": 0.9047619047619048,
+      "recall": 0.95,
+      "f1": 0.9268292682926829,
+      "support": 20
+    },
+    "falling": {
+      "precision": 0.9230769230769231,
+      "recall": 0.6,
+      "f1": 0.7272727272727274,
+      "support": 20
+    },
+    "lying": {
+      "precision": 0.7692307692307693,
+      "recall": 1.0,
+      "f1": 0.8695652173913044,
+      "support": 20
+    },
+    "overall": {
+      "accuracy": 0.85,
+      "total_samples": 60
+    }
+  },
+  "weighted_evaluation": {
+    "weights": {
+      "normal": 0.2,
+      "falling": 0.5,
+      "lying": 0.3
+    },
+    "weighted_correct": 15.800000000000015,
+    "weighted_total": 20.000000000000014,
+    "weighted_accuracy": 0.7900000000000001,
+    "per_class": {
+      "normal": {
+        "weight": 0.2,
+        "total_videos": 20,
+        "correct_videos": 19,
+        "weighted_total": 4.000000000000001,
+        "weighted_correct": 3.800000000000001,
+        "class_accuracy": 0.95
+      },
+      "falling": {
+        "weight": 0.5,
+        "total_videos": 20,
+        "correct_videos": 12,
+        "weighted_total": 10.0,
+        "weighted_correct": 6.0,
+        "class_accuracy": 0.6
+      },
+      "lying": {
+        "weight": 0.3,
+        "total_videos": 20,
+        "correct_videos": 20,
+        "weighted_total": 5.999999999999998,
+        "weighted_correct": 5.999999999999998,
+        "class_accuracy": 1.0
+      }
+    }
+  },
+  "binary_confusion_per_class": {
+    "normal": {
+      "tp": 19,
+      "fp": 2,
+      "fn": 1,
+      "tn": 38
+    },
+    "falling": {
+      "tp": 12,
+      "fp": 1,
+      "fn": 8,
+      "tn": 39
+    },
+    "lying": {
+      "tp": 20,
+      "fp": 6,
+      "fn": 0,
+      "tn": 34
+    }
+  },
+  "misclassified_videos": {
+    "normal->falling": [
+      {
+        "video": "/workspace/eval/normal/Coffee_room_01_video (17).mp4",
+        "confidence": "0.999970",
+        "num_frames": 10,
+        "num_windows": 1,
+        "prob_normal": "0.000030",
+        "prob_falling": "0.999970",
+        "prob_lying": "0.000000",
+        "vote_normal": 0,
+        "vote_falling": 1,
+        "vote_lying": 0
+      }
+    ],
+    "falling->lying": [
+      {
+        "video": "/workspace/eval/falling/Coffee_room_01_video (1).mp4",
+        "confidence": "0.499911",
+        "num_frames": 62,
+        "num_windows": 4,
+        "prob_normal": "0.188891",
+        "prob_falling": "0.311199",
+        "prob_lying": "0.499911",
+        "vote_normal": 1,
+        "vote_falling": 1,
+        "vote_lying": 2
+      },
+      {
+        "video": "/workspace/eval/falling/Coffee_room_01_video (6).mp4",
+        "confidence": "0.499991",
+        "num_frames": 60,
+        "num_windows": 4,
+        "prob_normal": "0.249337",
+        "prob_falling": "0.250672",
+        "prob_lying": "0.499991",
+        "vote_normal": 1,
+        "vote_falling": 1,
+        "vote_lying": 2
+      },
+      {
+        "video": "/workspace/eval/falling/Coffee_room_01_video (9).mp4",
+        "confidence": "0.499981",
+        "num_frames": 62,
+        "num_windows": 4,
+        "prob_normal": "0.085121",
+        "prob_falling": "0.414898",
+        "prob_lying": "0.499981",
+        "vote_normal": 0,
+        "vote_falling": 2,
+        "vote_lying": 2
+      },
+      {
+        "video": "/workspace/eval/falling/Coffee_room_01_video (11).mp4",
+        "confidence": "0.499987",
+        "num_frames": 60,
+        "num_windows": 4,
+        "prob_normal": "0.124185",
+        "prob_falling": "0.375828",
+        "prob_lying": "0.499987",
+        "vote_normal": 0,
+        "vote_falling": 2,
+        "vote_lying": 2
+      },
+      {
+        "video": "/workspace/eval/falling/Coffee_room_01_video (18).mp4",
+        "confidence": "0.499617",
+        "num_frames": 61,
+        "num_windows": 4,
+        "prob_normal": "0.243421",
+        "prob_falling": "0.256962",
+        "prob_lying": "0.499617",
+        "vote_normal": 1,
+        "vote_falling": 1,
+        "vote_lying": 2
+      },
+      {
+        "video": "/workspace/eval/falling/Coffee_room_01_video (20).mp4",
+        "confidence": "0.499530",
+        "num_frames": 68,
+        "num_windows": 4,
+        "prob_normal": "0.245561",
+        "prob_falling": "0.254909",
+        "prob_lying": "0.499530",
+        "vote_normal": 1,
+        "vote_falling": 1,
+        "vote_lying": 2
+      }
+    ],
+    "falling->normal": [
+      {
+        "video": "/workspace/eval/falling/Coffee_room_01_video (5).mp4",
+        "confidence": "0.500069",
+        "num_frames": 42,
+        "num_windows": 2,
+        "prob_normal": "0.500069",
+        "prob_falling": "0.499931",
+        "prob_lying": "0.000000",
+        "vote_normal": 1,
+        "vote_falling": 1,
+        "vote_lying": 0
+      },
+      {
+        "video": "/workspace/eval/falling/Coffee_room_01_video (14).mp4",
+        "confidence": "0.522215",
+        "num_frames": 58,
+        "num_windows": 3,
+        "prob_normal": "0.522215",
+        "prob_falling": "0.318332",
+        "prob_lying": "0.159453",
+        "vote_normal": 2,
+        "vote_falling": 1,
+        "vote_lying": 0
+      }
+    ]
+  },
+  "misclassified_video_exports": [
+    "/workspace/STGCN/eval_reports/misclass/true_falling__pred_lying/01__true_falling__pred_lying__Coffee_room_01_video (1)_misclass.mp4",
+    "/workspace/STGCN/eval_reports/misclass/true_falling__pred_lying/02__true_falling__pred_lying__Coffee_room_01_video (6)_misclass.mp4",
+    "/workspace/STGCN/eval_reports/misclass/true_falling__pred_lying/03__true_falling__pred_lying__Coffee_room_01_video (9)_misclass.mp4",
+    "/workspace/STGCN/eval_reports/misclass/true_falling__pred_lying/04__true_falling__pred_lying__Coffee_room_01_video (11)_misclass.mp4",
+    "/workspace/STGCN/eval_reports/misclass/true_falling__pred_lying/05__true_falling__pred_lying__Coffee_room_01_video (18)_misclass.mp4",
+    "/workspace/STGCN/eval_reports/misclass/true_falling__pred_lying/06__true_falling__pred_lying__Coffee_room_01_video (20)_misclass.mp4",
+    "/workspace/STGCN/eval_reports/misclass/true_falling__pred_normal/01__true_falling__pred_normal__Coffee_room_01_video (5)_misclass.mp4",
+    "/workspace/STGCN/eval_reports/misclass/true_falling__pred_normal/02__true_falling__pred_normal__Coffee_room_01_video (14)_misclass.mp4",
+    "/workspace/STGCN/eval_reports/misclass/true_normal__pred_falling/01__true_normal__pred_falling__Coffee_room_01_video (17)_misclass.mp4"
+  ]
+}

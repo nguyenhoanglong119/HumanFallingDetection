@@ -1,0 +1,29 @@
+# Bỏ qua file mô hình và dataset
+*.pt
+*.engine
+*.onnx
+*.npy
+checkpoints/
+le2i_dataset*/
+normal_stgcn/
+falling_stgcn/
+lying_stgcn/
+
+# Bỏ qua video và ảnh test
+*.mp4
+*.avi
+*.jpg
+*.png
+
+# Bỏ qua file rác của Python
+__pycache__/
+*.pyc
+.env
+*.mp4
+*.avi
+__pycache__/
+*.pyc
+checkpoints/
+*.pt
+*.pth
+.DS_Store

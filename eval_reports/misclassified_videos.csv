@@ -1,0 +1,10 @@
+true_label,pred_label,video,confidence,num_frames,num_windows,prob_normal,prob_falling,prob_lying,vote_normal,vote_falling,vote_lying
+falling,lying,/workspace/eval/falling/Coffee_room_01_video (1).mp4,0.499911,62,4,0.188891,0.311199,0.499911,1,1,2
+falling,lying,/workspace/eval/falling/Coffee_room_01_video (6).mp4,0.499991,60,4,0.249337,0.250672,0.499991,1,1,2
+falling,lying,/workspace/eval/falling/Coffee_room_01_video (9).mp4,0.499981,62,4,0.085121,0.414898,0.499981,0,2,2
+falling,lying,/workspace/eval/falling/Coffee_room_01_video (11).mp4,0.499987,60,4,0.124185,0.375828,0.499987,0,2,2
+falling,lying,/workspace/eval/falling/Coffee_room_01_video (18).mp4,0.499617,61,4,0.243421,0.256962,0.499617,1,1,2
+falling,lying,/workspace/eval/falling/Coffee_room_01_video (20).mp4,0.499530,68,4,0.245561,0.254909,0.499530,1,1,2
+falling,normal,/workspace/eval/falling/Coffee_room_01_video (5).mp4,0.500069,42,2,0.500069,0.499931,0.000000,1,1,0
+falling,normal,/workspace/eval/falling/Coffee_room_01_video (14).mp4,0.522215,58,3,0.522215,0.318332,0.159453,2,1,0
+normal,falling,/workspace/eval/normal/Coffee_room_01_video (17).mp4,0.999970,10,1,0.000030,0.999970,0.000000,0,1,0

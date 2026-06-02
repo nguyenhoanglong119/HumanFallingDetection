@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package stgcnapi;
+
+// 1 keypoint chuẩn hóa: x, y trong [0, 1], conf trong [0, 1].
+message Keypoint {
+    float x = 1;
+    float y = 2;
+    float conf = 3;
+}
+
+// Bounding box gốc của pose
+message BoundingBox {
+    float x1 = 1;
+    float y1 = 2;
+    float x2 = 3;
+    float y2 = 4;
+    float conf = 5;
+}
+
+// Dữ liệu pose của 1 người trong ĐÚNG 1 FRAME
+message PoseFrame {
+    repeated Keypoint keypoints = 1; // 17 điểm COCO
+    int64 timestamp_ms = 2;
+    BoundingBox bbox = 3;
+    float pose_conf = 4;
+}
+
+// MỘT CHUỖI (SEQUENCE) CÁC FRAME CỦA 1 TRACK ĐỂ ĐƯA VÀO ST-GCN
+message TrackedPoseSequence {
+    string cam_id = 1;
+    int32 track_id = 2;
+    repeated PoseFrame frames = 3; // Danh sách 30 frames (T=30)
+    uint32 frame_width = 4;
+    uint32 frame_height = 5;
+}
+
+message ClassScore {
+    int32 class_id = 1;       
+    string label = 2;         
+    float confidence = 3;
+}
+
+// Kết quả trả về lập tức cho 1 sequence
+message ActionResponse {
+    string cam_id = 1;
+    int32 track_id = 2;
+
+    int32 class_id = 3;       // model class id: 0=normal, 1=falling, 2=lying
+    float confidence = 4;
+
+    repeated ClassScore scores = 5;
+
+}
+
+
+
+service STGCNService {
+    // Nhận một cục sequence 30 frames, trả về kết quả ngay lập tức
+    rpc ClassifySequence(TrackedPoseSequence) returns (ActionResponse);
+}
